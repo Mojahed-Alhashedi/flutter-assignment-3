@@ -7,71 +7,26 @@ class HeaderIllustration extends StatelessWidget {
   const HeaderIllustration({super.key});
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return Image.network(
+      'https://picsum.photos/seed/hills/800/420',
       height: 210,
       width: double.infinity,
-      child: CustomPaint(painter: _HillsPainter()),
+      fit: BoxFit.cover,
+      loadingBuilder: (context, child, progress) =>
+          progress == null ? child : const SizedBox(height: 210),
+      errorBuilder: (context, error, stackTrace) => Container(
+        height: 210,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFF7DCC8), Color(0xFF7D9B8A)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+      ),
     );
   }
 }
-
-class _HillsPainter extends CustomPainter {
-  const _HillsPainter();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final sky = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0xFFF7DCC8), Color(0xFFF3E3D3)],
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-      ).createShader(Offset.zero & size);
-    canvas.drawRect(Offset.zero & size, sky);
-
-    canvas.drawCircle(
-      Offset(size.width * 0.68, size.height * 0.42),
-      34,
-      Paint()..color = const Color(0xFFF2A56B),
-    );
-
-    void hill(Color color, double top, double curve) {
-      final path = Path()
-        ..moveTo(0, size.height)
-        ..lineTo(0, top)
-        ..quadraticBezierTo(size.width * 0.35, top - curve, size.width * 0.65, top + 10)
-        ..quadraticBezierTo(size.width * 0.85, top + curve * 0.4, size.width, top - 6)
-        ..lineTo(size.width, size.height)
-        ..close();
-      canvas.drawPath(path, Paint()..color = color);
-    }
-
-    hill(const Color(0xFFB7C4B2), size.height * 0.62, 34);
-    hill(const Color(0xFF7D9B8A), size.height * 0.74, 30);
-    hill(const Color(0xFF14524A), size.height * 0.86, 26);
-
-    final bird = Paint()
-      ..color = const Color(0xFF3A4A44)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    for (final center in [Offset(size.width * 0.82, 58), Offset(size.width * 0.88, 76)]) {
-      final wing = Path()
-        ..moveTo(center.dx - 10, center.dy)
-        ..quadraticBezierTo(center.dx - 3, center.dy - 6, center.dx, center.dy)
-        ..quadraticBezierTo(center.dx + 3, center.dy - 6, center.dx + 10, center.dy);
-      canvas.drawPath(wing, bird);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-
-
-
-
-
-
-
 
 Widget inputField({
   required String label,
@@ -111,9 +66,6 @@ Widget inputField({
     ],
   );
 }
-
-
-
 
 Widget primaryButton(String text, VoidCallback onPressed) {
   return SizedBox(
@@ -159,7 +111,3 @@ Widget orDivider() {
     ],
   );
 }
-
-
-
-
