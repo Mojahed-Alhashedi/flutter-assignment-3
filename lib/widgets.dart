@@ -7,13 +7,11 @@ class HeaderIllustration extends StatelessWidget {
   const HeaderIllustration({super.key});
   @override
   Widget build(BuildContext context) {
-    return Image.network(
-      'https://picsum.photos/seed/hills/800/420',
+    return Image.asset(
+      'assets/header.jpg',
       height: 210,
       width: double.infinity,
       fit: BoxFit.cover,
-      loadingBuilder: (context, child, progress) =>
-          progress == null ? child : const SizedBox(height: 210),
       errorBuilder: (context, error, stackTrace) => Container(
         height: 210,
         decoration: const BoxDecoration(
